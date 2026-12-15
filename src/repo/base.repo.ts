@@ -17,4 +17,8 @@ export class BseRepo<T> {
     async create(data: Partial<T>) {
         return await this.model.create(data)
     }
+
+    async countDocuments(filter: QueryFilter<T>) {
+        return await this.model.countDocuments(filter)
+    }
 }

@@ -21,8 +21,6 @@ app.use(Postroutes.base, PostRouter)
 
 
 
-
-
 tryconnection()
 //  client
 

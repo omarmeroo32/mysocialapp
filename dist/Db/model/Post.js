@@ -29,13 +29,18 @@ const PostSchema = new mongoose_1.Schema({
         type: [String],
         default: []
     },
-    tages: [{
+    tags: [{
             type: mongoose_1.Schema.Types.ObjectId,
             ref: "user"
         }],
     allowComments: {
         type: Boolean,
         default: true
+    },
+    createdBy: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     },
     availability: {
         type: Number,

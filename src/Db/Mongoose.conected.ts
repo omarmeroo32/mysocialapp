@@ -3,7 +3,6 @@ import { mongo } from "../config.js";
 import { AppError, BadRequstExption, NotFoundExption } from "../utils/erorHandler.js";
 import chalk from "chalk";
 
-
 export const tryconnection = async () => {
     if (!mongo) {
         throw new NotFoundExption()

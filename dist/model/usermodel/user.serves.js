@@ -328,7 +328,7 @@ class userServes {
         };
     }
     async updateProfailImage(user, file) {
-        const path = await s3serves_js_1.default.UploadFile({
+        const path = await s3serves_js_1.default.uploadFile({
             path: `${user._id}-/profailimage`,
             file
         });

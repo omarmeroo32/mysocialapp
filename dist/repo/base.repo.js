@@ -16,6 +16,9 @@ class BseRepo {
     async create(data) {
         return await this.model.create(data);
     }
+    async countDocuments(filter) {
+        return await this.model.countDocuments(filter);
+    }
 }
 exports.BseRepo = BseRepo;
 //# sourceMappingURL=base.repo.js.map

@@ -9,11 +9,11 @@ export enum StorageTyoeEnum {
 
 export const UploadeFaile = ({ dest = "/general", StorageType = StorageTyoeEnum.HARD }: {
     dest?: string,
-    StorageType: StorageTyoeEnum
+    StorageType?: StorageTyoeEnum
 }) => {
 
     let storage
-    if (storage == StorageTyoeEnum.HARD) {
+    if (StorageType === StorageTyoeEnum.HARD) {
 
         storage = diskStorage({
             destination: async (req, file, cb) => {

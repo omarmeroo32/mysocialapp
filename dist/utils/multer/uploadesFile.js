@@ -46,7 +46,7 @@ var StorageTyoeEnum;
 })(StorageTyoeEnum || (exports.StorageTyoeEnum = StorageTyoeEnum = {}));
 const UploadeFaile = ({ dest = "/general", StorageType = StorageTyoeEnum.HARD }) => {
     let storage;
-    if (storage == StorageTyoeEnum.HARD) {
+    if (StorageType === StorageTyoeEnum.HARD) {
         storage = (0, multer_1.diskStorage)({
             destination: async (req, file, cb) => {
                 const userId = req.user?._id || "";

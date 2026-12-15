@@ -17,7 +17,12 @@ class s3Config {
             credentials: {
                 accessKeyId: ACCESS_KEY,
                 secretAccessKey: SECRIT_ACCESS_KEY,
-            }
+            }, requestHandler: new NodeHttpHandler({
+                connectionTimeout: 5000,
+                requestTimeout: 20000,
+                throwOnRequestTimeout: true,
+            }),
+            maxAttempts: 1,
         })
     }
 
@@ -26,39 +31,84 @@ class s3Config {
 
     }
 
-    async UploadFile({
+
+    async uploadFile(
+        {
+            Bucket = BUCKUP_NAME,
+            path = "public",
+            file,
+            ACL = ObjectCannedACL.private
+        }: {
+            Bucket?: string,
+            path?: string,
+            file: Express.Multer.File,
+            ACL?: ObjectCannedACL
+        }
+    ) {
+        const command = new PutObjectCommand({
+            Bucket,
+            Key: this.CreateKey(path, file.originalname),
+            ACL,
+            Body: file.buffer,
+            ContentType: file.mimetype
+        })
+        await this.s3Client.send(command)
+        if (!command.input.Key) {
+            throw new BadRequstExption("file interrupted")
+        }
+        return command.input.Key
+    }
+
+
+
+
+    async UploadFiles({
         path = "public",
-        file,
+        files,
         Bucket = BUCKUP_NAME,
         ACL = ObjectCannedACL.private
     }: {
         path: string,
-        file: Express.Multer.File,
+        files: Express.Multer.File[],
         Bucket?: string,
         ACL?: ObjectCannedACL
     }) {
 
 
-        console.log("1")
-        const commend = new PutObjectCommand({
-            Bucket,
-            Key: this.CreateKey(path, file.originalname),
-            Body: file.buffer,
-            ContentType: file.mimetype,
-            ACL
-        })
-        console.log("1.5")
-        try {
-            await this.s3Client.send(commend)
-        } catch (error) {
-            console.log("s3 err", error)
+        const keys: string[] = []
+        //UploadFiles
+        for (const file of files) {
+            const key = await this.uploadFile({
+                Bucket,
+                path,
+                ACL,
+                file
+            })
+            keys.push(key)
         }
 
-        if (!commend.input.Key) {
-            throw new BadRequstExption("file is not found")
-        }
-        console.log("2")
-        return commend.input.Key
+        return keys
+
+        // console.log("1")
+        // const commend = new PutObjectCommand({
+        //     Bucket,
+        //     Key: this.CreateKey(path, file.originalname),
+        //     Body: file.buffer,
+        //     ContentType: file.mimetype,
+        //     ACL
+        // })
+        // console.log("1.5")
+        // try {
+        //     await this.s3Client.send(commend)
+        // } catch (error) {
+        //     throw new BadRequstExption("cant send")
+        // }
+
+        // if (!commend.input.Key) {
+        //     throw new BadRequstExption("file is not found")
+        // }
+        // console.log("2")
+        // return commend.input.Key
     }
 
 

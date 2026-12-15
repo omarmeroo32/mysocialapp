@@ -435,7 +435,7 @@ export class userServes {
 
 
     async updateProfailImage(user: Huser, file: Express.Multer.File) {
-        const path = await s3serves.UploadFile({
+        const path = await s3serves.uploadFile({
             path: `${user._id}-/profailimage`,
             file
         })

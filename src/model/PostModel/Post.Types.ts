@@ -1,5 +1,7 @@
 import { Types } from "mongoose"
 import { HydratedDocument } from "mongoose"
+import { postFields } from "./validdation"
+import z from "zod"
 
 
 
@@ -29,14 +31,20 @@ export enum PostAvailabilityEnum {
 
 
 export interface IPost {
+    createdBy: Types.ObjectId
     content: string,
     attachments: string[]
-    tages: Types.ObjectId[]
+    tags: Types.ObjectId[]
     allowComments: boolean
     availability: PostAvailabilityEnum
     Reaction: IReaction[]
     deletedAt: Date
 }
+
+
+
+
+
 
 
 export type HPost = HydratedDocument<IPost>

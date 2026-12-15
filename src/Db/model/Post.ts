@@ -34,13 +34,18 @@ const PostSchema = new Schema<IPost>({
         type: [String],
         default: []
     },
-    tages: [{
+    tags: [{
         type: Schema.Types.ObjectId,
         ref: "user"
     }],
     allowComments: {
         type: Boolean,
         default: true
+    },
+    createdBy: {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     },
     availability: {
         type: Number,

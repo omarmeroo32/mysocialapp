@@ -3,10 +3,8 @@ import { validation } from "../../middelware/validation";
 import { createpostSchema } from "./validdation";
 import { auth } from "../../middelware/auth";
 import PostServes from "./Post.serves";
-import { Types } from "mongoose";
 import { Huser } from "../usermodel/user.types";
 import Success from "../../utils/handler.Success";
-import multer from "multer";
 import { StorageTyoeEnum, UploadeFaile } from "../../utils/multer/uploadesFile";
 import { BadRequstExption } from "../../utils/erorHandler";
 
@@ -22,17 +20,20 @@ export const Postroutes = {
 }
 
 
-const uploadAttachments = UploadeFaile({ StorageType: StorageTyoeEnum.MEMORY }).single("attachments")
+const uploadAttachments = UploadeFaile({ StorageType: StorageTyoeEnum.MEMORY }).array("attachments")
 
 
 
 
+PostRouter.post(Postroutes.postes, auth, uploadAttachments, validation(createpostSchema), async (req, res) => {
+    if (!Array.isArray(req.files)) {
+        throw new BadRequstExption("attachments must be uploaded as an array")
+    }
+    const data = await PostServes.createPost(req.user as Huser, req.body, req.files)
+    Success(res, data.data, 201, "post created successfully")
+})
 
-
-PostRouter.post(Postroutes.postes, auth, uploadAttachments, async (req, res) => {
-
-    //   const userid = req.user?._id as Types.ObjectId
-    const data = await PostServes.uploadfiles(req.user as Huser, req.file as Express.Multer.File)
-    console.log(data)
-    Success(res, data)
+PostRouter.get(Postroutes.postes, auth, async (req, res) => {
+    const data = await PostServes.getPosts(req.user as Huser)
+    Success(res, data.data)
 })

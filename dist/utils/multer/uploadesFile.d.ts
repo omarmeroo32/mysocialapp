@@ -5,6 +5,6 @@ export declare enum StorageTyoeEnum {
 }
 export declare const UploadeFaile: ({ dest, StorageType }: {
     dest?: string;
-    StorageType: StorageTyoeEnum;
+    StorageType?: StorageTyoeEnum;
 }) => multer.Multer;
 //# sourceMappingURL=uploadesFile.d.ts.map

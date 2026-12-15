@@ -18,9 +18,10 @@ export declare enum PostAvailabilityEnum {
     friends = 2
 }
 export interface IPost {
+    createdBy: Types.ObjectId;
     content: string;
     attachments: string[];
-    tages: Types.ObjectId[];
+    tags: Types.ObjectId[];
     allowComments: boolean;
     availability: PostAvailabilityEnum;
     Reaction: IReaction[];

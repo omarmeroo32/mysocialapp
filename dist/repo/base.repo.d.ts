@@ -11,5 +11,6 @@ export declare class BseRepo<T> {
     create(data: Partial<T>): Promise<import("mongoose").IfAny<T, any, import("mongoose").Document<unknown, {}, T, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<T> & {
         __v: number;
     } & import("mongoose").AddDefaultId<T, {}, import("mongoose").DefaultSchemaOptions>>>;
+    countDocuments(filter: QueryFilter<T>): Promise<number>;
 }
 //# sourceMappingURL=base.repo.d.ts.map
