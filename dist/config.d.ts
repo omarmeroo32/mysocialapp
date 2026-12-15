@@ -1,0 +1,22 @@
+export declare const port: string | undefined;
+export declare const mongo: string;
+export declare const passwerd: string;
+export declare const username: string;
+export declare const host: string | undefined;
+export declare const ports: string | undefined;
+export declare const emailUser: string | undefined;
+export declare const emailPass: string | undefined;
+export declare const ACCESS: string;
+export declare const REFRESH: string;
+export declare const ACCESSR2: string;
+export declare const SECRETKEY: string;
+export declare const END: string;
+export declare const PAPLIC: string;
+export declare const BUket: string | undefined;
+export declare const APPLICATION_NAME: string;
+export declare const REGIAN: string;
+export declare const BUCKUP_NAME: string;
+export declare const ACCESS_KEY: string;
+export declare const SECRIT_ACCESS_KEY: string;
+export declare const APPLICTION_NAME: string;
+//# sourceMappingURL=config.d.ts.map

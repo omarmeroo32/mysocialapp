@@ -1,0 +1,20 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SessionidKey = exports.SessionidPerfex = exports.blockKey = exports.blockCountKey = exports.attpmt = exports.resendKey = exports.confirmEmailOtp = exports.prifex = void 0;
+const prifex = (userId) => `user${userId}:otp`;
+exports.prifex = prifex;
+const confirmEmailOtp = (userId) => `${(0, exports.prifex)(userId)}:confirmOtp`;
+exports.confirmEmailOtp = confirmEmailOtp;
+const resendKey = (userId) => `${(0, exports.prifex)(userId)}:resendKey`;
+exports.resendKey = resendKey;
+const attpmt = (userId) => `${(0, exports.prifex)(userId)}:attpmt`;
+exports.attpmt = attpmt;
+const blockCountKey = (userId) => `${(0, exports.prifex)(userId)}:blockCount`;
+exports.blockCountKey = blockCountKey;
+const blockKey = (userId) => `${(0, exports.prifex)(userId)}:block`;
+exports.blockKey = blockKey;
+const SessionidPerfex = (userId) => `user:${userId}:session`;
+exports.SessionidPerfex = SessionidPerfex;
+const SessionidKey = (userId, jwit) => `${(0, exports.SessionidPerfex)(userId)}:${jwit}`;
+exports.SessionidKey = SessionidKey;
+//# sourceMappingURL=redis.server.js.map
