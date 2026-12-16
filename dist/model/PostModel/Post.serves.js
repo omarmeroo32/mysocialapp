@@ -5,13 +5,16 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PostServes = void 0;
 const mongoose_1 = require("mongoose");
+const Post_Types_1 = require("./Post.Types");
+const validdation_1 = require("./validdation");
 const user_types_1 = require("../usermodel/user.types");
 const erorHandler_1 = require("../../utils/erorHandler");
 const FrindRequst_repo_1 = require("../../repo/FrindRequst.repo");
 const user_repo_1 = require("../../repo/user.repo");
 const s3serves_1 = __importDefault(require("../../utils/aws/s3serves"));
 const Post_Repo_1 = require("../../repo/Post.Repo");
-const Post_Types_1 = require("./Post.Types");
+const Post_Types_2 = require("./Post.Types");
+const Comment_Repo_1 = require("../../repo/Comment.Repo");
 // export interface uploadfile {
 //     buffer: Buffer,
 //     originalname: string,
@@ -22,18 +25,18 @@ class PostServes {
     userRepo = new user_repo_1.UserRepo();
     FirndRepo = new FrindRequst_repo_1.FrindRepo();
     PostRepo = new Post_Repo_1.PostRepo();
+    CommentRepo = new Comment_Repo_1.CommentRepo();
     populate = [
         { path: "createdBy", select: AUTHOR_FIELDS },
         { path: "tags", select: AUTHOR_FIELDS }
     ];
-    async uploadAttachments(user, files) {
-        if (!files.length) {
-            return [];
+    // ________________helpers____________//
+    async finsOnePost(user, postId) {
+        const post = await this.PostRepo.findOne({ _id: user._id, createdBy: postId });
+        if (!post) {
+            throw new erorHandler_1.NotFoundExption("Not Found the post ");
         }
-        return await s3serves_1.default.UploadFiles({
-            path: `${user._id}/posts`,
-            files
-        });
+        return post;
     }
     async getFriendIds(userId) {
         const requests = await this.FirndRepo.find({
@@ -45,6 +48,30 @@ class PostServes {
         });
         return requests.map((req) => req.from.equals(userId) ? req.to : req.from);
     }
+    async visibilityFilter(user) {
+        const frindesid = await this.getFriendIds(user._id);
+        return {
+            $or: [
+                { availability: Post_Types_2.PostAvailabilityEnum.public },
+                { createdBy: user._id },
+                {
+                    availability: Post_Types_2.PostAvailabilityEnum.friends,
+                    createdBy: { $in: frindesid }
+                },
+                { availability: Post_Types_2.PostAvailabilityEnum.onlyme, tags: user._id }
+            ]
+        };
+    }
+    //________________Posts________________//
+    async uploadAttachments(user, files) {
+        if (!files.length) {
+            return [];
+        }
+        return await s3serves_1.default.UploadFiles({
+            path: `${user._id}/posts`,
+            files
+        });
+    }
     async validattags(user, tages) {
         const ids = [...new Set(tages)].filter((id) => !user._id.equals(id));
         if (ids.length) {
@@ -54,20 +81,6 @@ class PostServes {
             }
         }
         return ids.map((id) => new mongoose_1.Types.ObjectId(id));
-    }
-    async visibilityFilter(user) {
-        const frindesid = await this.getFriendIds(user._id);
-        return {
-            $or: [
-                { availability: Post_Types_1.PostAvailabilityEnum.public },
-                { createdBy: user._id },
-                {
-                    availability: Post_Types_1.PostAvailabilityEnum.friends,
-                    createdBy: { $in: frindesid }
-                },
-                { availability: Post_Types_1.PostAvailabilityEnum.onlyme, tags: user._id }
-            ]
-        };
     }
     async createPost(user, data, files = []) {
         if (!data.content && !files.length) {
@@ -115,13 +128,13 @@ class PostServes {
             }
         };
     }
-    async getPosts(user) {
-        const filter = await this.visibilityFilter(user);
-        const posts = await this.PostRepo.find(filter, {
-            sort: { createdAt: -1 }
-        });
-        return { data: { posts } };
-    }
+    // async getPosts(user: Huser) {
+    //     const filter = await this.visibilityFilter(user)
+    //     const posts = await this.PostRepo.find(filter, {
+    //         sort: { createdAt: -1 }
+    //     })
+    //     return { data: { posts } }
+    // }
     async getPost(user, postId) {
         const post = await this.PostRepo.find({ _id: postId, ...await this.visibilityFilter(user) }, { populate: this.populate });
         if (!post) {
@@ -133,6 +146,70 @@ class PostServes {
         if (!Object.keys(data) && !file.length) {
             throw new erorHandler_1.NotFoundExption("the content in failed");
         }
+        const post = await this.finsOnePost(user, postId);
+        if (data.removeAttchment) {
+            const missing = data.removeAttchment.filter((key) => !post.attachments.includes(key));
+            if (missing.length) {
+                throw new erorHandler_1.BadRequstExption("some attachments not found on this post");
+            }
+            const toRemove = new Set(data.removeAttchment);
+            post.attachments = post.attachments.filter((key) => !toRemove.has(key));
+        }
+        if (post.attachments.length + file.length > validdation_1.MAX_POST_ATTACHMENTS) {
+            throw new erorHandler_1.BadRequstExption(`a post can have at most ${validdation_1.MAX_POST_ATTACHMENTS} attachments`);
+        }
+        if (!data.content && !post.content && !post.attachments.length && !file.length) {
+            throw new erorHandler_1.BadRequstExption("post must have content or attachments");
+        }
+        if (data.content !== undefined)
+            post.content = data.content;
+        if (data.availability !== undefined)
+            post.availability = data.availability;
+        if (data.allowComments !== undefined)
+            post.allowComments = data.allowComments;
+        if (data.tags)
+            post.tags = await this.validattags(user, data.tags);
+        post.attachments.push(...await this.uploadAttachments(user, file));
+        post.updatedBy = user._id;
+        await post.save();
+        return { data: { post } };
+    }
+    async deletedPost(user, postId) {
+        const post = await this.finsOnePost(user, postId);
+        const deletedAt = new Date();
+        post.deletedAt = deletedAt;
+        post.DeletedBy = user._id;
+        await post.save();
+        await this.CommentRepo.updateMany({ postId: post._id }, { $set: { deletedAt, deletedBy: user._id } });
+        return ({
+            data: {}
+        });
+    }
+    async react(user, postId, { reaction }) {
+        const post = await this.PostRepo.findOne({ _id: postId, ...this.visibilityFilter(user) });
+        if (!post) {
+            throw new erorHandler_1.NotFoundExption("NotFound the post");
+        }
+        const current = post.Reaction.find((r) => r.userid.equals(user._id));
+        let updated;
+        if (current?.type == reaction) {
+            updated = await this.PostRepo.findOneAndUpdate({ _id: post._id }, { $pull: { Reaction: { userid: user._id } } });
+        }
+        else if (current) {
+            updated = await this.PostRepo.findOneAndUpdate({ _id: post._id, "Reaction.userid": user._id }, { $set: { "Reaction.$.type": reaction } });
+        }
+        else {
+            updated = await this.PostRepo.findOneAndUpdate({ _id: post._id, "Reaction.userid": user._id }, { $push: { Reaction: { userid: user._id, type: reaction } } });
+        }
+        const reactions = updated?.Reaction ?? [];
+    }
+    async reactionSammry(reaction) {
+        const summry = {};
+        for (const { type } of reaction) {
+            const name = Post_Types_1.ReactionEnum[type];
+            summry[name] = (summry[name] ?? 0) + 1;
+        }
+        return summry;
     }
 }
 exports.PostServes = PostServes;

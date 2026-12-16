@@ -59,3 +59,13 @@ export type listPostsData = z.infer<typeof listPostsSchema.query>
 
 
 export type TCreatePost = z.infer<typeof createpostSchema.body>
+
+export const reactPostSchema = {
+    params: z.strictObject({
+        postId: postFields.id
+    }),
+    body: z.strictObject({
+        reaction: postFields.reaction
+    })
+}
+export type reactPostData = z.infer<typeof reactPostSchema.body>

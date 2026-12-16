@@ -19,6 +19,12 @@ class BseRepo {
     async countDocuments(filter) {
         return await this.model.countDocuments(filter);
     }
+    async updateMany(filter, update) {
+        return await this.model.updateMany(filter, update);
+    }
+    async findOneAndUpdate(filter, update, options = { returnDocument: "after" }) {
+        return await this.model.findOneAndUpdate(filter, update, options);
+    }
 }
 exports.BseRepo = BseRepo;
 //# sourceMappingURL=base.repo.js.map

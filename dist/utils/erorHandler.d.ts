@@ -3,18 +3,18 @@ export interface IError extends Error {
 }
 export declare class AppError extends Error {
     private statusCode;
-    constructor(msg: string, statusCode: number);
+    constructor(msg: string, statusCode: number, details?: unknown);
 }
 export declare class NotFoundExption extends AppError {
-    constructor(msg?: string);
+    constructor(msg?: string, details?: unknown);
 }
 export declare class BadRequstExption extends AppError {
-    constructor(msg?: string);
+    constructor(msg?: string, details?: unknown);
 }
 export declare class ExistExption extends AppError {
-    constructor(msg?: string);
+    constructor(msg?: string, details?: unknown);
 }
 export declare class UnathorizedException extends AppError {
-    constructor(msg?: string);
+    constructor(msg?: string, details?: unknown);
 }
 //# sourceMappingURL=erorHandler.d.ts.map

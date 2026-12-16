@@ -1,4 +1,4 @@
-import { Model, QueryFilter, QueryOptions } from "mongoose";
+import { Model, QueryFilter, QueryOptions, UpdateQuery, UpdateWithAggregationPipeline } from "mongoose";
 
 
 
@@ -20,5 +20,13 @@ export class BseRepo<T> {
 
     async countDocuments(filter: QueryFilter<T>) {
         return await this.model.countDocuments(filter)
+    }
+
+    async updateMany(filter: QueryFilter<T>, update: UpdateQuery<T>) {
+        return await this.model.updateMany(filter, update)
+    }
+
+    async findOneAndUpdate(filter: QueryFilter<T>, update: UpdateQuery<T> | UpdateWithAggregationPipeline, options: QueryOptions<T> = { returnDocument: "after" }) {
+        return await this.model.findOneAndUpdate(filter, update, options)
     }
 }

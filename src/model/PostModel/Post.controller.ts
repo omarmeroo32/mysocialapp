@@ -1,12 +1,14 @@
 import { Router } from "express";
 import { validation } from "../../middelware/validation";
-import { createpostSchema } from "./validdation";
+import { createpostSchema, listPostsSchema } from "./validdation";
 import { auth } from "../../middelware/auth";
 import PostServes from "./Post.serves";
 import { Huser } from "../usermodel/user.types";
 import Success from "../../utils/handler.Success";
 import { StorageTyoeEnum, UploadeFaile } from "../../utils/multer/uploadesFile";
 import { BadRequstExption } from "../../utils/erorHandler";
+import { validationUser } from "../usermodel/validdation";
+import { Types } from "mongoose";
 
 
 
@@ -14,26 +16,32 @@ import { BadRequstExption } from "../../utils/erorHandler";
 export const PostRouter = Router()
 
 
+const uploadAttachments = UploadeFaile({ StorageType: StorageTyoeEnum.MEMORY }).array("attachments")
+
 export const Postroutes = {
     base: "/posts",           //base
-    postes: "/all"                // post || get
+    postes: "/"                // post || get
 }
 
 
-const uploadAttachments = UploadeFaile({ StorageType: StorageTyoeEnum.MEMORY }).array("attachments")
 
 
 
 
-PostRouter.post(Postroutes.postes, auth, uploadAttachments, validation(createpostSchema), async (req, res) => {
-    if (!Array.isArray(req.files)) {
-        throw new BadRequstExption("attachments must be uploaded as an array")
-    }
-    const data = await PostServes.createPost(req.user as Huser, req.body, req.files)
-    Success(res, data.data, 201, "post created successfully")
-})
 
-PostRouter.get(Postroutes.postes, auth, async (req, res) => {
-    const data = await PostServes.getPosts(req.user as Huser)
-    Success(res, data.data)
-})
+
+PostRouter.route(Postroutes.postes) // get post and add post 
+    .post(auth, validation(createpostSchema), uploadAttachments, async (req, res) => {
+        const files = req.files
+
+        const body = req.body
+        const { data } = await PostServes.createPost(req.user as Huser, body, files as Express.Multer.File[])
+        Success(res,)
+    })
+    .get(auth, validation(listPostsSchema), async (req, res) => {
+        const query = listPostsSchema.query.parse(req.query)
+        const { data } = await PostServes.listPage(req.user as Huser, query)
+        Success(res, data)
+    })
+
+

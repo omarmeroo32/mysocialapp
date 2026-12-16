@@ -40,4 +40,13 @@ export declare const UpdatePost: {
 export type UpdatePost = z.infer<typeof UpdatePost.body>;
 export type listPostsData = z.infer<typeof listPostsSchema.query>;
 export type TCreatePost = z.infer<typeof createpostSchema.body>;
+export declare const reactPostSchema: {
+    params: z.ZodObject<{
+        postId: z.ZodString;
+    }, z.core.$strict>;
+    body: z.ZodObject<{
+        reaction: z.ZodEnum<typeof ReactionEnum>;
+    }, z.core.$strict>;
+};
+export type reactPostData = z.infer<typeof reactPostSchema.body>;
 //# sourceMappingURL=validdation.d.ts.map

@@ -39,7 +39,7 @@ const PostSchema = new mongoose_1.Schema({
     },
     createdBy: {
         type: mongoose_1.Schema.Types.ObjectId,
-        ref: "User",
+        ref: "user",
         required: true
     },
     availability: {
@@ -47,11 +47,21 @@ const PostSchema = new mongoose_1.Schema({
         enum: Post_Types_1.PostAvailabilityEnum,
         default: Post_Types_1.PostAvailabilityEnum.public
     },
+    updatedBy: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "user",
+        // required: true
+    },
     Reaction: {
         type: [exports.reactionSchema],
         default: []
     },
-    deletedAt: Date
+    deletedAt: Date,
+    DeletedBy: {
+        type: mongoose_1.Schema.Types.ObjectId,
+        ref: "user",
+        // required: true
+    }
 }, {
     timestamps: true,
     strict: true,

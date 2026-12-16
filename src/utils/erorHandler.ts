@@ -3,7 +3,7 @@ export interface IError extends Error {
 }
 
 export class AppError extends Error {
-    constructor(msg: string, private statusCode: number) {
+    constructor(msg: string, private statusCode: number, details?: unknown) {
         super(msg)
     }
 }
@@ -11,27 +11,27 @@ export class AppError extends Error {
 
 
 export class NotFoundExption extends AppError {
-    constructor(msg: string = "not found") {
-        super(msg, 404)
+    constructor(msg: string = "not found", details?: unknown) {
+        super(msg, 404, details)
     }
 }
 
 export class BadRequstExption extends AppError {
-    constructor(msg: string = "badrequsr") {
-        super(msg, 400)
+    constructor(msg: string = "badrequsr", details?: unknown) {
+        super(msg, 400, details)
     }
 }
 
 export class ExistExption extends AppError {
-    constructor(msg: string = "exist!") {
-        super(msg, 400)
+    constructor(msg: string = "exist!", details?: unknown) {
+        super(msg, 400, details)
     }
 }
 
 
 
 export class UnathorizedException extends AppError {
-    constructor(msg: string = "unathorized") {
-        super(msg, 401)
+    constructor(msg: string = "unathorized", details?: unknown) {
+        super(msg, 401, details)
     }
 }

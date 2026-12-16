@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdatePost = exports.listPostsSchema = exports.createpostSchema = exports.postFields = exports.MAX_POST_ATTACHMENTS = void 0;
+exports.reactPostSchema = exports.UpdatePost = exports.listPostsSchema = exports.createpostSchema = exports.postFields = exports.MAX_POST_ATTACHMENTS = void 0;
 const zod_1 = __importDefault(require("zod"));
 const Post_Types_1 = require("./Post.Types");
 const validtion_ustels_1 = require("../../utils/validtion.ustels");
@@ -44,6 +44,14 @@ exports.UpdatePost = {
         allowComments: exports.postFields.allowComments.optional(),
         tags: exports.postFields.tags.optional(),
         removeAttchment: exports.postFields.removeAttachments.optional()
+    })
+};
+exports.reactPostSchema = {
+    params: zod_1.default.strictObject({
+        postId: exports.postFields.id
+    }),
+    body: zod_1.default.strictObject({
+        reaction: exports.postFields.reaction
     })
 };
 //# sourceMappingURL=validdation.js.map

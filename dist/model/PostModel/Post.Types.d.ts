@@ -26,6 +26,8 @@ export interface IPost {
     availability: PostAvailabilityEnum;
     Reaction: IReaction[];
     deletedAt: Date;
+    updatedBy: Types.ObjectId;
+    DeletedBy: Types.ObjectId;
 }
 export type HPost = HydratedDocument<IPost>;
 //# sourceMappingURL=Post.Types.d.ts.map

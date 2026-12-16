@@ -1,1 +1,1 @@
-{"version":3,"file":"Post.controller.d.ts","sourceRoot":"","sources":["../../../src/model/PostModel/Post.controller.ts"],"names":[],"mappings":"AAaA,eAAO,MAAM,UAAU,4CAAW,CAAA;AAGlC,eAAO,MAAM,UAAU;IACnB,IAAI;IACJ,MAAM;CACT,CAAA"}
+{"version":3,"file":"Post.controller.d.ts","sourceRoot":"","sources":["../../../src/model/PostModel/Post.controller.ts"],"names":[],"mappings":"AAeA,eAAO,MAAM,UAAU,4CAAW,CAAA;AAKlC,eAAO,MAAM,UAAU;IACnB,IAAI;IACJ,MAAM;CACT,CAAA"}

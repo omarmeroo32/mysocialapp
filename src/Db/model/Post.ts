@@ -4,6 +4,8 @@ import { IPost, IReaction, PostAvailabilityEnum, ReactionEnum } from "../../mode
 
 
 
+
+
 export const reactionSchema = new Schema<IReaction>({
     userid: {
         type: Schema.Types.ObjectId,
@@ -44,7 +46,7 @@ const PostSchema = new Schema<IPost>({
     },
     createdBy: {
         type: Schema.Types.ObjectId,
-        ref: "User",
+        ref: "user",
         required: true
     },
     availability: {
@@ -52,11 +54,21 @@ const PostSchema = new Schema<IPost>({
         enum: PostAvailabilityEnum,
         default: PostAvailabilityEnum.public
     },
+    updatedBy: {
+        type: Schema.Types.ObjectId,
+        ref: "user",
+        // required: true
+    },
     Reaction: {
         type: [reactionSchema],
         default: []
     },
-    deletedAt: Date
+    deletedAt: Date,
+    DeletedBy: {
+        type: Schema.Types.ObjectId,
+        ref: "user",
+        // required: true
+    }
 }, {
     timestamps: true,
     strict: true,

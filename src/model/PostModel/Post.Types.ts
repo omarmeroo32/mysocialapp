@@ -39,6 +39,8 @@ export interface IPost {
     availability: PostAvailabilityEnum
     Reaction: IReaction[]
     deletedAt: Date
+    updatedBy: Types.ObjectId
+    DeletedBy: Types.ObjectId
 }
 
 
