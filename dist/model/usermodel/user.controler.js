@@ -12,7 +12,7 @@ const uploadesFile_1 = require("../../utils/multer/uploadesFile");
 const user_types_1 = require("./user.types");
 const validdation_1 = require("./validdation");
 const validation_1 = require("../../middelware/validation");
-const erorHandler_1 = require("../../utils/erorHandler");
+const cheackFile_1 = require("../../utils/multer/cheackFile");
 exports.router = (0, express_1.Router)();
 exports.routes = {
     base: "/user",
@@ -83,11 +83,9 @@ exports.router.route(exports.routes.SendFrindRequst)
     const { data } = await user_serves_1.Userserves.SendFriendResponse(userid, frindReq, status);
     (0, handler_Success_1.default)(res, data);
 });
-exports.router.patch(exports.routes.ProfailImage, auth_1.auth, (0, uploadesFile_1.UploadeFaile)({ StorageType: uploadesFile_1.StorageTyoeEnum.MEMORY }).single("file"), async (req, res) => {
+exports.router.patch(exports.routes.ProfailImage, auth_1.auth, (0, uploadesFile_1.UploadeFaile)({ StorageType: uploadesFile_1.StorageTyoeEnum.MEMORY }).single("file"), (0, cheackFile_1.checkFile)(uploadesFile_1.StorageTyoeEnum.MEMORY), async (req, res) => {
     const userid = req.user;
-    if (!req.file) {
-        throw new erorHandler_1.BadRequstExption();
-    }
+    console.log(req.file);
     const { data } = await user_serves_1.Userserves.updateProfailImage(userid, req.file);
     (0, handler_Success_1.default)(res, data);
 });

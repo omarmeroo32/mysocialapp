@@ -15,7 +15,7 @@ class s3Config {
                 secretAccessKey: config_1.SECRIT_ACCESS_KEY,
             }, requestHandler: new node_http_handler_1.NodeHttpHandler({
                 connectionTimeout: 5000,
-                requestTimeout: 20000,
+                requestTimeout: 120000,
                 throwOnRequestTimeout: true,
             }),
             maxAttempts: 1,

@@ -9,6 +9,7 @@ import { forgitPassword, RequstFrindsSchema } from "./validdation"
 import { validation } from "../../middelware/validation";
 import { Types } from "mongoose";
 import { BadRequstExption } from "../../utils/erorHandler";
+import { checkFile } from "../../utils/multer/cheackFile";
 
 export const router = Router()
 
@@ -104,12 +105,12 @@ router.route(routes.SendFrindRequst)
 
 
 router.patch(routes.ProfailImage, auth, UploadeFaile({ StorageType: StorageTyoeEnum.MEMORY }).single("file"),
+    checkFile(StorageTyoeEnum.MEMORY),
     async (req, res) => {
         const userid = req.user as Huser
-        if (!req.file) {
-            throw new BadRequstExption()
-        }
-        const { data } = await Userserves.updateProfailImage(userid, req.file)
+        console.log(req.file);
+
+        const { data } = await Userserves.updateProfailImage(userid, req.file as Express.Multer.File)
         Success(res, data)
     })
 

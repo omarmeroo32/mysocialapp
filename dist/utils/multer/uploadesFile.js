@@ -36,14 +36,28 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UploadeFaile = exports.StorageTyoeEnum = void 0;
+exports.UploadeFaile = exports.imageMimType = exports.StorageTyoeEnum = void 0;
 const multer_1 = __importStar(require("multer"));
 const promises_1 = __importDefault(require("fs/promises"));
+const erorHandler_1 = require("../erorHandler");
 var StorageTyoeEnum;
 (function (StorageTyoeEnum) {
     StorageTyoeEnum[StorageTyoeEnum["HARD"] = 0] = "HARD";
     StorageTyoeEnum[StorageTyoeEnum["MEMORY"] = 1] = "MEMORY";
 })(StorageTyoeEnum || (exports.StorageTyoeEnum = StorageTyoeEnum = {}));
+exports.imageMimType = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/svg+xml",
+    "image/avif",
+    "image/bmp",
+    "image/tiff",
+    "image/x-icon",
+    "image/heic",
+    "image/heif"
+];
 const UploadeFaile = ({ dest = "/general", StorageType = StorageTyoeEnum.HARD }) => {
     let storage;
     if (StorageType === StorageTyoeEnum.HARD) {
@@ -51,6 +65,14 @@ const UploadeFaile = ({ dest = "/general", StorageType = StorageTyoeEnum.HARD })
             destination: async (req, file, cb) => {
                 const userId = req.user?._id || "";
                 const foldername = `./uplaodes/${dest}_${userId}`;
+                if (!exports.imageMimType.includes(file.mimetype)) {
+                    throw new erorHandler_1.BadRequstExption("file not inclouded");
+                }
+                // const {path} = file
+                // const data = await fileTypeFromFile(path)
+                // if(!data){
+                //     throw new NotFoundExption("Not File Found")
+                // }
                 try {
                     await promises_1.default.access(foldername);
                 }
