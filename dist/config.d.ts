@@ -19,4 +19,5 @@ export declare const BUCKUP_NAME: string;
 export declare const ACCESS_KEY: string;
 export declare const SECRIT_ACCESS_KEY: string;
 export declare const APPLICTION_NAME: string;
+export declare const Buffers: string;
 //# sourceMappingURL=config.d.ts.map

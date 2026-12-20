@@ -29,3 +29,5 @@ export const BUCKUP_NAME = process.env.BUCKUP_NAME as string
 export const ACCESS_KEY = process.env.ACCESS_KEY as string
 export const SECRIT_ACCESS_KEY = process.env.SECRIT_ACCESS_KEY as string
 export const APPLICTION_NAME = process.env.APPLICTION_NAME as string
+//buffer 
+export const Buffers = process.env.Buffer as string

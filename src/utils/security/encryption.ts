@@ -1,10 +1,10 @@
 import crypto from "node:crypto"
-import { buffer } from "node:stream/consumers"
+import { Buffers } from "../../config"
 
 
 
 
-let securitkay = Buffer.from("123omarrdfidsskcmscpassadsdsdsa1")
+let securitkay = Buffer.from(Buffers)
 
 export const encryption = (data: string) => {
     const iv = crypto.randomBytes(16)

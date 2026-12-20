@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.APPLICTION_NAME = exports.SECRIT_ACCESS_KEY = exports.ACCESS_KEY = exports.BUCKUP_NAME = exports.REGIAN = exports.APPLICATION_NAME = exports.BUket = exports.PAPLIC = exports.END = exports.SECRETKEY = exports.ACCESSR2 = exports.REFRESH = exports.ACCESS = exports.emailPass = exports.emailUser = exports.ports = exports.host = exports.username = exports.passwerd = exports.mongo = exports.port = void 0;
+exports.Buffers = exports.APPLICTION_NAME = exports.SECRIT_ACCESS_KEY = exports.ACCESS_KEY = exports.BUCKUP_NAME = exports.REGIAN = exports.APPLICATION_NAME = exports.BUket = exports.PAPLIC = exports.END = exports.SECRETKEY = exports.ACCESSR2 = exports.REFRESH = exports.ACCESS = exports.emailPass = exports.emailUser = exports.ports = exports.host = exports.username = exports.passwerd = exports.mongo = exports.port = void 0;
 exports.port = process.env.port;
 exports.mongo = process.env.Db_Mongo_UrL;
 exports.passwerd = process.env.passwerd_Redos;
@@ -24,4 +24,6 @@ exports.BUCKUP_NAME = process.env.BUCKUP_NAME;
 exports.ACCESS_KEY = process.env.ACCESS_KEY;
 exports.SECRIT_ACCESS_KEY = process.env.SECRIT_ACCESS_KEY;
 exports.APPLICTION_NAME = process.env.APPLICTION_NAME;
+//buffer 
+exports.Buffers = process.env.Buffer;
 //# sourceMappingURL=config.js.map

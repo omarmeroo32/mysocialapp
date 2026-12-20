@@ -5,7 +5,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.decryption = exports.encryption = void 0;
 const node_crypto_1 = __importDefault(require("node:crypto"));
-let securitkay = Buffer.from("123omarrdfidsskcmscpassadsdsdsa1");
+const config_1 = require("../../config");
+let securitkay = Buffer.from(config_1.Buffers);
 const encryption = (data) => {
     const iv = node_crypto_1.default.randomBytes(16);
     const cipher = node_crypto_1.default.createCipheriv("aes-256-cbc", securitkay, iv);
