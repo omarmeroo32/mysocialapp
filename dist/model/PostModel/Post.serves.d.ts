@@ -1,5 +1,5 @@
 import { Types } from "mongoose";
-import { IPost } from "./Post.Types";
+import { IPost, ReactionEnum } from "./Post.Types";
 import { listPostsData, reactPostData, TCreatePost, UpdatePost } from "./validdation";
 import { Huser } from "../usermodel/user.types";
 export declare class PostServes {
@@ -68,6 +68,13 @@ export declare class PostServes {
     }>;
     react(user: Huser, postId: string, { reaction }: reactPostData): Promise<void>;
     private reactionSammry;
+    ReactPipline(user: Huser, postId: string, { reaction }: reactPostData): Promise<{
+        data: {
+            reaction: ReactionEnum | null;
+            reactionsCount: number;
+            summary: Promise<Partial<Record<"Smail" | "angary" | "like" | "love" | "sad" | "wow", number>>>;
+        };
+    }>;
 }
 declare const _default: PostServes;
 export default _default;

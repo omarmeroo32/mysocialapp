@@ -15,6 +15,7 @@ const s3serves_1 = __importDefault(require("../../utils/aws/s3serves"));
 const Post_Repo_1 = require("../../repo/Post.Repo");
 const Post_Types_2 = require("./Post.Types");
 const Comment_Repo_1 = require("../../repo/Comment.Repo");
+const reaction_utils_1 = require("../../utils/reaction.utils");
 // export interface uploadfile {
 //     buffer: Buffer,
 //     originalname: string,
@@ -210,6 +211,20 @@ class PostServes {
             summry[name] = (summry[name] ?? 0) + 1;
         }
         return summry;
+    }
+    async ReactPipline(user, postId, { reaction }) {
+        const post = await this.PostRepo.findOneAndUpdate({ _id: postId, ...this.visibilityFilter(user) }, (0, reaction_utils_1.toggelaReaction)(user._id, reaction), { returnDocument: "after", updatePipeline: true });
+        if (!post) {
+            throw new erorHandler_1.NotFoundExption("the post in not find");
+        }
+        const min = post.Reaction.find((r) => r.userid.equals(user._id));
+        return {
+            data: {
+                reaction: min?.type ?? null,
+                reactionsCount: post.Reaction.length,
+                summary: this.reactionSammry(post.Reaction)
+            }
+        };
     }
 }
 exports.PostServes = PostServes;

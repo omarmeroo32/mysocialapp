@@ -9,6 +9,7 @@ import s3serves from "../../utils/aws/s3serves";
 import { PostRepo } from "../../repo/Post.Repo";
 import { PostAvailabilityEnum } from "./Post.Types";
 import { CommentRepo } from "../../repo/Comment.Repo";
+import { toggelaReaction } from "../../utils/reaction.utils";
 
 
 
@@ -261,6 +262,28 @@ export class PostServes {
             summry[name] = (summry[name] ?? 0) + 1
         }
         return summry
+    }
+
+    async ReactPipline(user: Huser, postId: string, { reaction }: reactPostData) {
+        const post = await this.PostRepo.findOneAndUpdate(
+            { _id: postId, ...this.visibilityFilter(user) },
+            toggelaReaction(user._id, reaction),
+            { returnDocument: "after", updatePipeline: true }
+        )
+
+        if (!post) {
+            throw new NotFoundExption("the post in not find")
+        }
+
+        const min = post.Reaction.find((r) => r.userid.equals(user._id))
+        return {
+            data: {
+                reaction: min?.type ?? null,
+                reactionsCount: post.Reaction.length,
+                summary: this.reactionSammry(post.Reaction)
+            }
+        }
+
     }
 }
 
